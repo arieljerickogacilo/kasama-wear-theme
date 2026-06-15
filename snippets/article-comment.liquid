@@ -1,0 +1,5 @@
+<article class="comment">
+  <p><strong>{{ comment.author }}</strong></p>
+  <p>{{ comment.created_at | time_tag: format: 'date' }}</p>
+  <div>{{ comment.content }}</div>
+</article>

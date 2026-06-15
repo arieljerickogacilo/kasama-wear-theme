@@ -1,0 +1,23 @@
+{% if collection %}
+  <article class="collection-card" {% if block %}{{ block.shopify_attributes }}{% endif %}>
+    <a class="collection-card__media" href="{{ collection.url }}">
+      {% if collection.featured_image %}
+        {{
+          collection.featured_image
+          | image_url: width: 800
+          | image_tag: loading: 'lazy', widths: '300, 500, 800', alt: collection.title
+        }}
+      {% endif %}
+    </a>
+
+    {% if show_title %}
+      <h2 class="collection-card__title">
+        <a href="{{ collection.url }}">{{ collection.title }}</a>
+      </h2>
+    {% endif %}
+
+    {% if show_description and collection.description != blank %}
+      <p>{{ collection.description | strip_html | truncatewords: 20 }}</p>
+    {% endif %}
+  </article>
+{% endif %}

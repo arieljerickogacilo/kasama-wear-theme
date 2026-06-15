@@ -1,0 +1,104 @@
+{% if section.settings.enable_announcement_bar and section.settings.announcement_text != blank %}
+  <div
+    class="announcement"
+    style="color: {{ section.settings.announcement_bar_text_color }}; background: {{ section.settings.announcement_bar_color }};"
+  >
+    {{ section.settings.announcement_text }}
+  </div>
+{% endif %}
+
+<header class="site-header">
+  <div class="site-header__inner page-width">
+    <a class="site-header__brand" href="{{ routes.root_url }}">{{ shop.name }}</a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="{{ routes.all_products_collection_url }}">Shop all</a>
+      <a href="{{ routes.collections_url }}">Collections</a>
+      {% assign primary_blog = settings.primary_blog | default: blogs.news %}
+      {% if primary_blog != blank %}
+        <a href="{{ primary_blog.url }}">Blog</a>
+      {% endif %}
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="site-header__actions">
+      {% render 'search-form',
+        form_class: 'header-search',
+        input_id: 'HeaderSearch',
+        placeholder: 'Search',
+        button_class: ''
+      %}
+
+      {% if shop.customer_accounts_enabled %}
+        <button
+          class="account-trigger"
+          type="button"
+          data-account-open
+          aria-controls="AccountModal"
+          aria-expanded="false"
+          aria-label="{% if customer %}Open your account{% else %}Sign in or create an account{% endif %}"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M4.5 21a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+          </svg>
+          <span class="visually-hidden">{% if customer %}My account{% else %}Account{% endif %}</span>
+        </button>
+      {% endif %}
+
+      <button
+        class="cart-trigger"
+        type="button"
+        data-cart-open
+        aria-controls="CartDrawer"
+        aria-expanded="false"
+      >
+        Cart ({{ cart.item_count }})
+      </button>
+    </div>
+  </div>
+</header>
+
+{% render 'cart-drawer' %}
+{% if shop.customer_accounts_enabled %}
+  {% render 'account-modal' %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:general.header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_announcement_bar",
+      "label": "Enable announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement text",
+      "default": "Free shipping on all orders over $100"
+    },
+    {
+      "type": "color",
+      "id": "announcement_bar_text_color",
+      "label": "Announcement text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "announcement_bar_color",
+      "label": "Announcement background",
+      "default": "#000000"
+    }
+  ]
+}
+{% endschema %}

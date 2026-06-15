@@ -1,0 +1,57 @@
+<form class="filters" action="{{ collection.url }}" method="get">
+  {% for filter in collection.filters %}
+    <fieldset class="filters__group">
+      <legend>{{ filter.label }}</legend>
+
+      {% case filter.type %}
+        {% when 'boolean', 'list' %}
+          {% for value in filter.values %}
+            <label class="filters__option" for="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}">
+              <input
+                id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                type="checkbox"
+                name="{{ value.param_name }}"
+                value="{{ value.value }}"
+                {% if value.active %}checked{% endif %}
+                {% if value.count == 0 and value.active == false %}disabled{% endif %}
+              >
+              <span>{{ value.label }} ({{ value.count }})</span>
+            </label>
+          {% endfor %}
+
+        {% when 'price_range' %}
+          <div class="filters__price">
+            <div class="field">
+              <label for="Filter-{{ filter.min_value.param_name }}">Min</label>
+              <input
+                id="Filter-{{ filter.min_value.param_name }}"
+                type="number"
+                name="{{ filter.min_value.param_name }}"
+                value="{% if filter.min_value.value %}{{ filter.min_value.value | money_without_currency | replace: ',', '' }}{% endif %}"
+                min="0"
+                max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                placeholder="0"
+              >
+            </div>
+            <div class="field">
+              <label for="Filter-{{ filter.max_value.param_name }}">Max</label>
+              <input
+                id="Filter-{{ filter.max_value.param_name }}"
+                type="number"
+                name="{{ filter.max_value.param_name }}"
+                value="{% if filter.max_value.value %}{{ filter.max_value.value | money_without_currency | replace: ',', '' }}{% endif %}"
+                min="0"
+                max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+              >
+            </div>
+          </div>
+      {% endcase %}
+    </fieldset>
+  {% endfor %}
+
+  <div class="filters__actions">
+    <button class="button" type="submit">Apply filters</button>
+    <a class="button button--secondary" href="{{ collection.url }}">Clear filters</a>
+  </div>
+</form>

@@ -1,0 +1,44 @@
+<div id="CartDrawer" class="cart-drawer" data-cart-drawer hidden>
+  <button class="cart-drawer__overlay" type="button" data-cart-close aria-label="Close cart"></button>
+
+  <aside
+    class="cart-drawer__panel"
+    data-cart-drawer-panel
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="CartDrawerTitle"
+    tabindex="-1"
+  >
+    <div class="cart-drawer__header">
+      <h2 id="CartDrawerTitle">Your cart</h2>
+      <button class="cart-drawer__close" type="button" data-cart-close aria-label="Close cart">Close</button>
+    </div>
+
+    <p class="visually-hidden" data-cart-status role="status" aria-live="polite"></p>
+
+    {% if cart.item_count > 0 %}
+      <div class="cart-drawer__items">
+        {% for item in cart.items %}
+          {% render 'cart-drawer-item', item: item %}
+        {% endfor %}
+      </div>
+
+      <div class="cart-drawer__footer">
+        <p class="cart-drawer__total">
+          <span>Subtotal</span>
+          <strong>{{ cart.total_price | money }}</strong>
+        </p>
+        <a class="button button--secondary" href="{{ routes.cart_url }}">View cart</a>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button class="button" type="submit" name="checkout">Checkout</button>
+        </form>
+      </div>
+    {% else %}
+      {% render 'empty-state',
+        message: 'Your cart is empty.',
+        link_url: routes.all_products_collection_url,
+        link_label: 'Continue shopping'
+      %}
+    {% endif %}
+  </aside>
+</div>

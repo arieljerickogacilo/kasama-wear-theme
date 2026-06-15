@@ -1,0 +1,66 @@
+<section class="page-section page-width">
+  <h1>{{ 'collections.title' | t }}</h1>
+
+  <div class="collection-grid">
+    {% if section.blocks.size > 0 %}
+      {% for block in section.blocks %}
+        {% assign featured_collection = block.settings.collection %}
+        {% render 'collection-card',
+          collection: featured_collection,
+          block: block,
+          show_title: block.settings.show_title,
+          show_description: block.settings.show_description
+        %}
+      {% endfor %}
+    {% else %}
+      {% paginate collections by 24 %}
+        {% for collection in collections %}
+          {% render 'collection-card', collection: collection, show_title: true, show_description: true %}
+        {% else %}
+          <p>No collections found.</p>
+        {% endfor %}
+
+        {% if paginate.pages > 1 %}
+          {{ paginate | default_pagination }}
+        {% endif %}
+      {% endpaginate %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:general.collections_grid",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_title",
+          "label": "Show title",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_description",
+          "label": "Show description",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collections list"
+    }
+  ]
+}
+{% endschema %}

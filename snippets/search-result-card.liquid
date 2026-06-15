@@ -1,0 +1,23 @@
+<article class="search-card">
+  {% assign featured_image = result.featured_image | default: result.image %}
+  {% if featured_image %}
+    <a class="search-card__media" href="{{ result.url }}">
+      {{
+        featured_image
+        | image_url: width: 800
+        | image_tag: loading: 'lazy', widths: '300, 500, 800', alt: result.title
+      }}
+    </a>
+  {% endif %}
+
+  <p class="search-card__type">{{ result.object_type | capitalize }}</p>
+  <h2 class="search-card__title">
+    <a href="{{ result.url }}">{{ result.title }}</a>
+  </h2>
+
+  {% if result.price %}
+    <p>{{ result.price | money }}</p>
+  {% elsif result.content != blank %}
+    <p>{{ result.content | strip_html | truncatewords: 20 }}</p>
+  {% endif %}
+</article>

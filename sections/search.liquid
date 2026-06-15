@@ -1,0 +1,37 @@
+<section class="page-section page-width">
+  <h1>Search</h1>
+
+  {% render 'search-form',
+    form_class: 'search-form',
+    input_id: 'SearchPageInput',
+    placeholder: 'Search products, articles, and pages',
+    button_class: 'button'
+  %}
+
+  {% if search.performed %}
+    {% if search.results_count == 0 %}
+      <p>No results found for "{{ search.terms }}".</p>
+    {% else %}
+      <p>{{ search.results_count }} results for "{{ search.terms }}".</p>
+
+      {% paginate search.results by 24 %}
+        <div class="search-grid">
+          {% for result in search.results %}
+            {% render 'search-result-card', result: result %}
+          {% endfor %}
+
+          {% if paginate.pages > 1 %}
+            {{ paginate | default_pagination }}
+          {% endif %}
+        </div>
+      {% endpaginate %}
+    {% endif %}
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "t:general.search",
+  "settings": []
+}
+{% endschema %}

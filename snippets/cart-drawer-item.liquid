@@ -1,0 +1,38 @@
+<article class="cart-drawer__item" data-cart-item data-key="{{ item.key }}">
+  {% if item.image %}
+    <a href="{{ item.url }}">
+      {{
+        item.image
+        | image_url: width: 200
+        | image_tag: class: 'cart-drawer__item-image', loading: 'lazy', alt: item.title
+      }}
+    </a>
+  {% endif %}
+
+  <div class="cart-drawer__item-details">
+    <p class="cart-drawer__item-heading">
+      <a href="{{ item.url }}">{{ item.product.title }}</a>
+    </p>
+
+    {% unless item.product.has_only_default_variant %}
+      <p class="cart-drawer__item-meta">{{ item.variant.title }}</p>
+    {% endunless %}
+
+    <p class="cart-drawer__item-price">{{ item.final_line_price | money }}</p>
+
+    <div class="quantity">
+      <button type="button" data-cart-change="-1" aria-label="Decrease {{ item.product.title }} quantity">-</button>
+      <input
+        type="number"
+        value="{{ item.quantity }}"
+        min="0"
+        readonly
+        data-cart-quantity
+        aria-label="{{ item.product.title }} quantity"
+      >
+      <button type="button" data-cart-change="1" aria-label="Increase {{ item.product.title }} quantity">+</button>
+    </div>
+
+    <button class="text-link" type="button" data-cart-change="remove">Remove</button>
+  </div>
+</article>

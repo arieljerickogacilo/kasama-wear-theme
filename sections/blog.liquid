@@ -1,0 +1,24 @@
+<section class="page-section page-width">
+  <h1>{{ blog.title }}</h1>
+
+  {% paginate blog.articles by 12 %}
+    <div class="blog-grid">
+      {% for article in blog.articles %}
+        {% render 'article-card', article: article %}
+      {% else %}
+        <p>No articles published yet.</p>
+      {% endfor %}
+
+      {% if paginate.pages > 1 %}
+        {{ paginate | default_pagination }}
+      {% endif %}
+    </div>
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "t:general.blog",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,42 @@
+{% form 'product', product, class: 'product-form' %}
+  {% assign current_variant = product.selected_or_first_available_variant %}
+
+  <div class="field">
+    <label for="Variant-{{ section_id }}">Variant</label>
+    <select id="Variant-{{ section_id }}" name="id">
+      {% for variant in product.variants %}
+        <option
+          value="{{ variant.id }}"
+          {% if variant == current_variant %}selected{% endif %}
+          {% unless variant.available %}disabled{% endunless %}
+        >
+          {{ variant.title }} - {{ variant.price | money }}
+          {% unless variant.available %} - Sold out{% endunless %}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="Quantity-{{ section_id }}">Quantity</label>
+    <input id="Quantity-{{ section_id }}" type="number" name="quantity" min="1" value="1">
+  </div>
+
+  <button class="button" type="submit" name="add" {% unless current_variant.available %}disabled{% endunless %}>
+    {% if current_variant.available %}Add to cart{% else %}Sold out{% endif %}
+  </button>
+
+  {{ form | payment_button }}
+
+  <script type="application/json" data-product-variants>
+    [
+      {% for variant in product.variants %}
+        {
+          "id": {{ variant.id | json }},
+          "available": {{ variant.available | json }},
+          "price": {{ variant.price | money | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  </script>
+{% endform %}

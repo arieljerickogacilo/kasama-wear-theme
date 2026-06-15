@@ -1,0 +1,6 @@
+<div class="empty-state">
+  <p>{{ message }}</p>
+  {% if link_url != blank and link_label != blank %}
+    <a class="button" href="{{ link_url }}">{{ link_label }}</a>
+  {% endif %}
+</div>

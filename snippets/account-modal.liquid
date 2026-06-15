@@ -1,0 +1,30 @@
+<div id="AccountModal" class="account-modal" data-account-modal hidden>
+  <button class="account-modal__overlay" type="button" data-account-close aria-label="Close account menu"></button>
+
+  <div
+    class="account-modal__dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="AccountModalTitle"
+    tabindex="-1"
+  >
+    <div class="account-modal__header">
+      <h2 id="AccountModalTitle">
+        {% if customer %}Your account{% else %}Customer account{% endif %}
+      </h2>
+      <button type="button" data-account-close aria-label="Close account menu">Close</button>
+    </div>
+
+    <div class="account-modal__content">
+      {% if customer %}
+        <p>Signed in as {{ customer.email }}</p>
+        <a class="button" href="{{ routes.account_url }}">My account</a>
+        <a class="button button--secondary" href="{{ routes.account_logout_url }}">Sign out</a>
+      {% else %}
+        <p>Sign in to view your orders, shipping updates, and account details.</p>
+        <a class="button" href="{{ routes.account_login_url }}">Sign in</a>
+        <a class="button button--secondary" href="{{ routes.account_register_url }}">Create account</a>
+      {% endif %}
+    </div>
+  </div>
+</div>

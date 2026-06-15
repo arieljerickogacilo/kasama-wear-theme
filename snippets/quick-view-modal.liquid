@@ -1,0 +1,33 @@
+<div class="quick-view" data-quick-view hidden>
+  <button class="quick-view__overlay" type="button" data-quick-view-close aria-label="Close quick view"></button>
+
+  <div
+    class="quick-view__dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="QuickViewTitle"
+    tabindex="-1"
+  >
+    <button class="quick-view__close" type="button" data-quick-view-close aria-label="Close quick view">
+      Close
+    </button>
+
+    <div class="quick-view__media">
+      <img data-quick-view-image width="900" height="900" alt="">
+    </div>
+
+    <div class="quick-view__content">
+      <h2 id="QuickViewTitle" data-quick-view-title></h2>
+      <p class="quick-view__price" data-quick-view-price></p>
+
+      <div class="field">
+        <label for="QuickViewVariant">Variant</label>
+        <select id="QuickViewVariant" data-quick-view-variant></select>
+      </div>
+
+      <button class="button" type="button" data-quick-view-add>Add to cart</button>
+      <a class="button button--secondary" href="" data-quick-view-details>View product</a>
+      <p data-quick-view-status role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>

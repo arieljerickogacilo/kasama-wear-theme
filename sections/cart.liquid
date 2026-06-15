@@ -1,0 +1,28 @@
+<section class="page-section page-width cart-page">
+  <h1>Your cart</h1>
+
+  {% if cart.item_count == 0 %}
+    {% render 'empty-state',
+      message: 'Your cart is empty.',
+      link_url: routes.all_products_collection_url,
+      link_label: 'Continue shopping'
+    %}
+  {% else %}
+    <form class="cart-page__form" action="{{ routes.cart_url }}" method="post">
+      <div class="cart-page__items">
+        {% for item in cart.items %}
+          {% render 'cart-page-item', item: item, index: forloop.index %}
+        {% endfor %}
+      </div>
+
+      {% render 'cart-page-summary' %}
+    </form>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "t:general.cart",
+  "settings": []
+}
+{% endschema %}

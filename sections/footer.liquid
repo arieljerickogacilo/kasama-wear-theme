@@ -1,0 +1,43 @@
+<footer class="site-footer">
+  <div class="site-footer__inner page-width">
+    <p>
+      &copy; {{ 'now' | date: '%Y' }}
+      <a href="{{ routes.root_url }}">{{ shop.name }}</a>
+    </p>
+
+    {% if section.settings.menu.links.size > 0 %}
+      <nav class="site-footer__links" aria-label="Footer navigation">
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+
+    {% if section.settings.show_payment_icons %}
+      <div class="site-footer__payments" aria-label="Accepted payment methods">
+        {% for type in shop.enabled_payment_types %}
+          {{ type | payment_type_svg_tag }}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:general.footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "t:labels.show_payment_icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

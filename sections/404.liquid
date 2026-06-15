@@ -1,0 +1,42 @@
+{% comment %}
+  This section is used in the 404 template to render page shown when customers
+  enter an invalid store URL.
+
+  https://shopify.dev/docs/storefronts/themes/architecture/templates/404
+{% endcomment %}
+
+{% liquid
+  assign primary_blog = settings.primary_blog | default: blogs.news
+  assign is_blog_alias = false
+
+  if request.path == '/blog' or request.path == '/blog/'
+    assign is_blog_alias = true
+  endif
+%}
+
+{% if is_blog_alias and primary_blog != blank %}
+  <script>
+    window.location.replace({{ primary_blog.url | json }});
+  </script>
+
+  <section class="page-section page-width empty-state">
+    <h1>Blog</h1>
+    <p>Redirecting to the blog.</p>
+    <a class="button" href="{{ primary_blog.url }}">Continue to blog</a>
+  </section>
+{% else %}
+  <section class="page-section page-width empty-state">
+    <h1>{{ '404.title' | t }}</h1>
+    <p>{{ '404.not_found' | t }}</p>
+    <a class="button" href="{{ routes.all_products_collection_url }}">
+      {{ '404.back_to_shopping' | t }}
+    </a>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:general.404",
+  "settings": []
+}
+{% endschema %}

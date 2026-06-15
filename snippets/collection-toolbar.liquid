@@ -1,0 +1,32 @@
+<div class="collection-toolbar">
+  <p>{{ collection.products_count }} products</p>
+
+  <div class="field">
+    <label for="SortBy">Sort by</label>
+    {% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+    <select id="SortBy" name="sort_by" form="CollectionSortForm">
+      {% for option in collection.sort_options %}
+        <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
+          {{ option.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <form id="CollectionSortForm" action="{{ collection.url }}" method="get">
+    {% for filter in collection.filters %}
+      {% for value in filter.active_values %}
+        <input type="hidden" name="{{ value.param_name }}" value="{{ value.value }}">
+      {% endfor %}
+      {% if filter.type == 'price_range' %}
+        {% if filter.min_value.value %}
+          <input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}">
+        {% endif %}
+        {% if filter.max_value.value %}
+          <input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}">
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+    <button class="button button--secondary" type="submit">Sort</button>
+  </form>
+</div>

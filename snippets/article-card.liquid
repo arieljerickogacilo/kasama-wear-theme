@@ -1,0 +1,26 @@
+<article class="article-card">
+  {% if article.image %}
+    <a class="article-card__media" href="{{ article.url }}">
+      {{
+        article.image
+        | image_url: width: 900
+        | image_tag: loading: 'lazy', widths: '300, 600, 900', alt: article.title
+      }}
+    </a>
+  {% endif %}
+
+  <p class="article-card__meta">
+    {{ article.published_at | time_tag: format: 'date' }}
+    {% if article.author != blank %} by {{ article.author }}{% endif %}
+  </p>
+
+  <h2 class="article-card__title">
+    <a href="{{ article.url }}">{{ article.title }}</a>
+  </h2>
+
+  {% if article.excerpt != blank %}
+    <p>{{ article.excerpt | strip_html | truncatewords: 30 }}</p>
+  {% else %}
+    <p>{{ article.content | strip_html | truncatewords: 30 }}</p>
+  {% endif %}
+</article>

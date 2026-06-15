@@ -1,0 +1,35 @@
+<div class="collection-grid">
+  {% for collection in collections %}
+    <a class="collection-card" href="{{ collection.url }}">
+      {% if collection.image %}
+        {{
+          collection.image
+          | image_url: width: 800
+          | image_tag: class: 'collection-card__image', alt: collection.title
+        }}
+      {% endif %}
+    </a>
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Collections Grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "product_limit",
+      "label": "Number of products",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collections Grid"
+    }
+  ]
+}
+{% endschema %}

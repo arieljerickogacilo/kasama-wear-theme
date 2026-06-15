@@ -1,0 +1,30 @@
+<section class="page-section page-width product-page" data-product>
+  {% render 'product-gallery', product: product %}
+
+  <div class="product-info">
+    {% if product.vendor != blank %}
+      <p>{{ product.vendor }}</p>
+    {% endif %}
+
+    <h1>{{ product.title }}</h1>
+    <p class="product-info__price" data-product-price>
+      {{ product.selected_or_first_available_variant.price | money }}
+    </p>
+
+    {% if product.description != blank %}
+      <div class="rte">{{ product.description }}</div>
+    {% endif %}
+
+    {% render 'product-form', product: product, section_id: section.id %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:general.product",
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}
